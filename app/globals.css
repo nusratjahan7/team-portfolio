@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * Design tokens — dark bento palette
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #0a0a0a;
+  --color-surface: #111111;
+  --color-paper: #f4f2ea;
+  --color-muted: #9a9a94;
+  --color-hairline: rgba(244, 242, 234, 0.15);
+
+  --color-lime: #d9ff3f;
+  --color-pink: #ff4fb0;
+  --color-lavender: #c9b3ff;
+  --color-orange: #ff6b1f;
+  --color-blue: #2f3bff;
+  ---color-white: #ffff;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-card: 32px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible, consistent keyboard focus everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Social icon buttons fill with their card accent on hover/focus. */
+.social-circle:hover,
+.social-circle:focus-visible {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Portfolio pill fills with its card accent on hover/focus. */
+.accent-pill:hover,
+.accent-pill:focus-visible {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--color-ink);
+}
+
+/* ------------------------------------------------------------------ *
+ * Dev-doodle backdrop
+ * The supplied SVG is line art on transparency, so it drives a mask and
+ * the accent colour comes from the site palette.
+ * ------------------------------------------------------------------ */
+.element-backdrop {
+  background-color: var(--color-lime);
+  opacity: 0.2;
+  -webkit-mask-image: url("/element/element.svg");
+  mask-image: url("/element/element.svg");
+  -webkit-mask-size: 560px auto;
+  mask-size: 560px auto;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Social icon buttons fill with their card accent on hover/focus. */
