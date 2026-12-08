@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
-import { ACCENTS, type TeamMember } from "@/data/team";
+import { ACCENTS, TEXT_COLORS, type TeamMember } from "@/data/team";
 import { SocialLinks } from "./SocialLinks";
 
 interface MemberCardProps {
@@ -17,6 +17,7 @@ interface MemberCardProps {
 
 export function MemberCard({ member, mirrored = false, index }: MemberCardProps) {
   const accent = ACCENTS[member.accent];
+  const nameColor = TEXT_COLORS[member.nameColor ?? "ink"];
   const prefersReducedMotion = useReducedMotion();
   const initials = member.name
     .split(" ")
@@ -88,12 +89,12 @@ export function MemberCard({ member, mirrored = false, index }: MemberCardProps)
             : "md:order-2 md:items-start md:text-left"
         }`}
       >
-        {/* Name bar — solid accent, black text, sized to the text. */}
+        {/* Name bar — solid accent, sized to the text. */}
         <h2
-          className={`max-w-full rounded-xl px-3.5 py-2 font-display text-[1.12rem] font-extrabold leading-[1.1] tracking-tight text-ink sm:text-[1.25rem] ${
+          className={`max-w-full rounded-xl px-3.5 py-2 font-display text-[1.12rem] font-extrabold leading-[1.1] tracking-tight sm:text-[1.25rem] ${
             mirrored ? "self-center md:self-end" : "self-center md:self-start"
           }`}
-          style={{ backgroundColor: accent }}
+          style={{ backgroundColor: accent, color: nameColor }}
         >
           {member.name}
         </h2>

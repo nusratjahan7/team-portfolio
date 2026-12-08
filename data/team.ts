@@ -16,6 +16,20 @@ export const ACCENTS = {
 
 export type AccentName = keyof typeof ACCENTS;
 
+/** Text colours available to the name bar. Defaults to ink. */
+export const TEXT_COLORS = {
+  ink: "#0A0A0A",
+  paper: "#F4F2EA",
+  lime: "#D9FF3F",
+  pink: "#FF4FB0",
+  lavender: "#C9B3FF",
+  orange: "#FF6B1F",
+  blue: "#2F3BFF",
+  white: "#ffff",
+} as const;
+
+export type TextColorName = keyof typeof TEXT_COLORS;
+
 /** Supported social platforms, mapped to icons in `SocialLinks`. */
 export type SocialPlatform =
   | "github"
@@ -42,6 +56,8 @@ export interface TeamMember {
   /** Portrait in /public. Omit to render an initials placeholder. */
   image?: string;
   accent: AccentName;
+  /** Name bar text colour. Omit for ink. */
+  nameColor?: TextColorName;
   /** Portfolio link. Opens in a new tab. */
   portfolioUrl: string;
   socials: SocialLink[];
@@ -50,9 +66,10 @@ export interface TeamMember {
 export const team: TeamMember[] = [
   {
     name: "Md Fazlah Karim Alvee",
-    position: "Web Developer",
+    position: "Backend Developer",
     image: "/team/alvee.png",
     accent: "orange",
+    nameColor: "ink",
     portfolioUrl: "https://alveeportfolio.vercel.app",
     socials: [
       { platform: "github", url: "https://github.com/alvee3120" },
@@ -62,7 +79,7 @@ export const team: TeamMember[] = [
   },
   {
     name: "Nusrat Jahan",
-    position: "Web Developer",
+    position: "Frontend Developer",
     image: "/team/nusrat.png",
     accent: "lime",
     portfolioUrl: "https://nusrat.dev.cv",

@@ -22,6 +22,7 @@ Open [`data/team.ts`](./data/team.ts) and append one object to the `team` array:
   position: "Job Title",           // optional
   image: "/team/full-name.png",    // optional — omit for an initials placeholder
   accent: "lavender",              // lime | pink | lavender | orange | blue
+  nameColor: "ink",                // optional — name bar text colour, defaults to ink
   portfolioUrl: "https://…",       // opens in a new tab
   socials: [
     { platform: "github", url: "https://github.com/handle" },
